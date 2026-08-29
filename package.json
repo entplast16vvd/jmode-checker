@@ -1,0 +1,16 @@
+{
+  "name": "jmode-checker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Strict JSON checker for JSONL model output with byte-level error offsets",
+  "author": "Nathan Simon",
+  "license": "MIT",
+  "bin": {
+    "jmode": "./src/cli.ts"
+  },
+  "scripts": {
+    "check": "node --experimental-strip-types --check src/cli.ts",
+    "test": "node --experimental-strip-types --test tests/"
+  }
+}
