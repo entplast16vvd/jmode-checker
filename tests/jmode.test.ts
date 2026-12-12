@@ -60,3 +60,23 @@ test("repairs raw newlines inside strings", () => {
   assert.equal(report.failures.length, 0);
   assert.equal(report.records, 2);
 });
+
+test("skips blank lines without shifting byte offsets", () => {
+  const text = '{"a":1}\n\n{"b":2}\n';
+  const report = checkText(text);
+  assert.equal(report.lines, 3);
+  assert.equal(report.records, 2);
+  assert.equal(report.failures.length, 0);
+});
+
+test("tolerates CRLF endings", () => {
+  const report = checkText('{"a":1}\r\n{"b":2}\r\n');
+  assert.equal(report.records, 2);
+  assert.equal(report.failures.length, 0);
+});
+
+test("honours max depth through checkText", () => {
+  const report = checkText('[[1]]\n', { maxDepth: 1 });
+  assert.equal(report.failures.length, 1);
+  assert.equal(report.failures[0].reason, "nesting too deep");
+});
